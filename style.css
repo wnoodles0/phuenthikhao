@@ -1,0 +1,54 @@
+/* พื้นที่ขาว — โมเดิร์น เรียบหรู / พื้นขาวล้วน / เว็บแชร์ทั่วไป
+   ฟอนต์: Prompt (หัวข้อ) + Sarabun (เนื้อหา)
+   สี: ขาว #FFFFFF / ดำ #111111 / เทา #666666 / เส้น #EEEEEE */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: #111111;
+  font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #111111; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { font-family: 'Prompt', 'Sarabun', sans-serif; line-height: 1.35; }
+img { max-width: 100%; height: auto; }
+.site-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.site-header { padding: 56px 0 0; text-align: center; }
+.site-title { font-family: 'Prompt', sans-serif; font-size: 46px; font-weight: 600; letter-spacing: 0.02em; margin: 0; line-height: 1.2; }
+.site-title a:hover { text-decoration: none; }
+.site-desc { color: #666666; font-size: 17px; margin: 12px 0 0; }
+.main-nav { margin-top: 32px; padding: 18px 0; border-top: 1px solid #F0F0F0; border-bottom: 1px solid #EEEEEE; display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; }
+.main-nav a { font-family: 'Prompt', sans-serif; font-size: 16px; font-weight: 500; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+.main-nav a:hover, .main-nav a.active { border-bottom-color: #111111; text-decoration: none; }
+.site-main { padding: 44px 0 64px; }
+.posts { display: grid; gap: 32px; }
+.post-card { background: #FFFFFF; border: 1px solid #EEEEEE; border-radius: 16px; padding: 34px 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.04); }
+.post-title { font-size: 30px; font-weight: 600; margin: 0 0 12px; }
+.post-meta { color: #888888; font-size: 14px; margin-bottom: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.post-labels { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.label { display: inline-block; background: #F5F5F5; color: #555555; border-radius: 999px; padding: 3px 12px; font-size: 13px; }
+.post-body { color: #222222; font-size: 17px; line-height: 1.9; overflow-wrap: break-word; }
+.post-body h2 { font-size: 26px; margin: 32px 0 12px; }
+.post-body h3 { font-size: 21px; margin: 28px 0 10px; }
+.post-body p { margin: 0 0 16px; }
+.post-body img { border-radius: 12px; margin: 12px 0; }
+.post-body blockquote { border-left: 3px solid #111111; margin: 20px 0; padding: 4px 0 4px 18px; color: #555555; }
+.btn { display: inline-block; background: #111111; color: #FFFFFF; font-family: 'Prompt', sans-serif; font-size: 15px; font-weight: 500; padding: 10px 24px; border-radius: 999px; margin-top: 18px; }
+.btn:hover { background: #000000; color: #FFFFFF; text-decoration: none; }
+.empty-card { border-style: dashed; box-shadow: none; }
+.site-footer { border-top: 1px solid #EEEEEE; padding: 36px 0 52px; text-align: center; color: #888888; font-size: 14px; line-height: 1.7; }
+.site-footer p { margin: 4px 0; }
+.footer-sub { color: #AAAAAA; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .site-header { padding-top: 40px; }
+  .site-title { font-size: 34px; }
+  .site-desc { font-size: 15px; }
+  .main-nav { gap: 24px; }
+  .post-card { padding: 22px 20px; border-radius: 14px; }
+  .post-title { font-size: 24px; }
+  .post-body { font-size: 16px; }
+}
