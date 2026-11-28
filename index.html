@@ -21,27 +21,76 @@
     </nav>
   </header>
   <main class="site-main">
-    <div class="posts">
-      <article class="post-card">
-        <h2 class="post-title">ยินดีต้อนรับสู่พื้นที่ขาว</h2>
-        <div class="post-meta"><span>28 พฤศจิกายน 2026</span><span class="post-labels"><span class="label">เริ่มต้น</span></span></div>
-        <div class="post-body">
-          <p>เว็บนี้เป็นพื้นที่แชร์ทั่วไป — ไม่ได้มีแค่สูตรอาหาร แต่แชร์เรื่องราวอะไรก็ได้ที่อยากเล่า ไว้ในที่ที่อ่านง่าย สะอาดตา โมเดิร์นเรียบหรู พื้นขาวล้วน</p>
-          <p>เรื่องแรกกำลังจะมาเร็วๆ นี้</p>
-        </div>
-      </article>
-      <article class="post-card empty-card">
-        <h2 class="post-title">ยังไม่มีเรื่องเล่าอื่นๆ</h2>
-        <div class="post-body">
-          <p>พอมีเรื่องใหม่ จะขึ้นเป็นการ์ดแบบนี้ทีละเรื่อง กดอ่านต่อได้จากหน้าแรกเลย</p>
-        </div>
-      </article>
-    </div>
+    <!-- ชั้นหนังสือ แบบแอป meb ที่พี่แคปมา: ปกเรียงเป็นตาราง พื้นขาว -->
+    <section class="shelf" aria-label="ชั้นหนังสือ">
+      <div class="shelf-bar">
+        <input class="shelf-search" type="search" id="shelfSearch" placeholder="ค้นหาบทความ / สูตรอาหาร" aria-label="ค้นหาบทความ">
+      </div>
+      <h2 class="shelf-title">ทั้งหมดในชั้นหนังสือ <span id="shelfCount">(1 เล่ม)</span></h2>
+      <div class="book-grid" id="bookGrid">
+        <article class="book-card" data-title="ยินดีต้อนรับสู่พื้นที่ขาว">
+          <a class="book-cover book-cover-1" href="#welcome">
+            <span class="book-tag">เริ่มต้น</span>
+            <span class="book-cover-title">ยินดีต้อนรับ<br>สู่พื้นที่ขาว</span>
+            <span class="book-cover-sub">พื้นที่ขาว</span>
+          </a>
+          <h3 class="book-title"><a href="#welcome">ยินดีต้อนรับสู่พื้นที่ขาว</a></h3>
+          <p class="book-meta">28 พฤศจิกายน 2026 · <span class="label">เริ่มต้น</span></p>
+        </article>
+        <article class="book-card book-empty" data-title="">
+          <div class="book-cover book-cover-empty"><span class="book-plus">+</span><span class="book-cover-title">เล่มต่อไป<br>กำลังมา</span></div>
+          <h3 class="book-title">เล่มต่อไปกำลังมา</h3>
+          <p class="book-meta">บทความหรือสูตรใหม่จะขึ้นตรงนี้</p>
+        </article>
+        <article class="book-card book-empty" data-title="">
+          <div class="book-cover book-cover-empty"><span class="book-plus">+</span><span class="book-cover-title">เล่มต่อไป<br>กำลังมา</span></div>
+          <h3 class="book-title">เล่มต่อไปกำลังมา</h3>
+          <p class="book-meta">บทความหรือสูตรใหม่จะขึ้นตรงนี้</p>
+        </article>
+        <article class="book-card book-empty" data-title="">
+          <div class="book-cover book-cover-empty"><span class="book-plus">+</span><span class="book-cover-title">เล่มต่อไป<br>กำลังมา</span></div>
+          <h3 class="book-title">เล่มต่อไปกำลังมา</h3>
+          <p class="book-meta">บทความหรือสูตรใหม่จะขึ้นตรงนี้</p>
+        </article>
+      </div>
+      <p class="shelf-empty" id="shelfEmpty" hidden>ไม่เจอเล่มที่ค้นหา ลองพิมพ์คำอื่นดูนะ</p>
+    </section>
+
+    <!-- เนื้อหาของเล่มแรก กดปกแล้วเลื่อนมาอ่านตรงนี้ -->
+    <article class="post-card" id="welcome">
+      <h2 class="post-title">ยินดีต้อนรับสู่พื้นที่ขาว</h2>
+      <div class="post-meta"><span>28 พฤศจิกายน 2026</span><span class="post-labels"><span class="label">เริ่มต้น</span></span></div>
+      <div class="post-body">
+        <p>เว็บนี้เป็นพื้นที่แชร์ทั่วไป — ไม่ได้มีแค่สูตรอาหาร แต่แชร์เรื่องราวอะไรก็ได้ที่อยากเล่า ไว้ในที่ที่อ่านง่าย สะอาดตา โมเดิร์นเรียบหรู พื้นขาวล้วน</p>
+        <p>เรื่องแรกกำลังจะมาเร็วๆ นี้</p>
+      </div>
+    </article>
   </main>
   <footer class="site-footer">
     <p>© พื้นที่ขาว</p>
     <p class="footer-sub">แชร์เรื่องราวดีๆ ในพื้นที่สีขาวสะอาดตา</p>
   </footer>
 </div>
+<script>
+(function () {
+  var input = document.getElementById('shelfSearch');
+  var grid = document.getElementById('bookGrid');
+  var count = document.getElementById('shelfCount');
+  var empty = document.getElementById('shelfEmpty');
+  input.addEventListener('input', function () {
+    var q = input.value.trim();
+    var shown = 0;
+    grid.querySelectorAll('.book-card').forEach(function (card) {
+      var isEmpty = card.classList.contains('book-empty');
+      var match = !q || (card.getAttribute('data-title') || '').includes(q);
+      // ช่องว่างไม่นับเป็นเล่ม และซ่อนตอนค้นหา
+      card.style.display = (!q && isEmpty) || (q && match && !isEmpty) || (!q && !isEmpty) ? '' : 'none';
+      if (!isEmpty && match) shown++;
+    });
+    count.textContent = '(' + shown + ' เล่ม)';
+    empty.hidden = shown !== 0;
+  });
+})();
+</script>
 </body>
 </html>
